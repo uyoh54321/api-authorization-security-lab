@@ -80,19 +80,44 @@ Manual security testing was conducted using Swagger UI.
 
 ### Automated Testing
 
-Automated asynchronous security tests were implemented using Pytest and HTTPX.
+Automated asynchronous security tests were implemented using
+Pytest, HTTPX and FastAPI.
 
-Test cases:
+**Authentication tests (test_authentication.py):**
+- test_successful_login
+- test_incorrect_password
+- test_nonexistent_user
+- test_missing_password
 
+**Authorization tests (test_authorization.py):**
 - test_authorized_access
 - test_unauthorized_access
 - test_nonexistent_transaction
+- test_missing_token
+- test_invalid_token
+- test_expired_token
+- test_tampered_token
 
-Recorded test execution result:
+**Test execution results:**
 
-    3 passed in 0.61s
+- Total automated tests: 11
+- Passed: 11
+- Failed: 0
 
-All three automated tests passed during the recorded test run.
+All 11 automated tests passed on the main branch.
+
+### Security Controls
+
+- JWT-based authentication.
+- Environment-based JWT secret management.
+- Transaction ownership validation.
+- Rejection of missing, invalid, expired and tampered tokens.
+- Login validation for incorrect credentials and nonexistent users.
+
+### Security References
+
+- OWASP API1:2023 — Broken Object Level Authorization.
+- OWASP API2:2023 — Broken Authentication.
 
 ## Project Structure
 
